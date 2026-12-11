@@ -1,0 +1,11 @@
+.env
+node_modules/
+.DS_Store
+
+server/target/
+*.log
+tmp/
+
+.idea/
+.vscode/
+*.iml

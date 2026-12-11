@@ -1,0 +1,39 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/EasyEssay_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:super_secreta_chave_de_emergencia_123}
+    expiration-days: 7
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  ai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    model: ${AI_MODEL:llama-3.3-70b-versatile}
+    use-real-ai: ${USE_REAL_AI:false}
+  encryption-key: ${ENCRYPTION_KEY:0123456789abcdef0123456789abcdef}
+
+logging:
+  level:
+    com.easyessay: DEBUG
+    org.hibernate.SQL: WARN

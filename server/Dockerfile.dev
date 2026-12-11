@@ -1,0 +1,12 @@
+# syntax=docker/dockerfile:1.4
+FROM maven:3.9.9-eclipse-temurin-21
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn package -DskipTests -B \
+    -Daether.connector.basic.checksumPolicy=warn \
+    -Dmaven.resolver.transport=wagon \
+    -Dmaven.wagon.http.retryHandler.count=10 \
+    -Dhttp.socketTimeout=600000 \
+    -Dhttp.connectionTimeout=300000
+CMD ["mvn", "spring-boot:run"]
